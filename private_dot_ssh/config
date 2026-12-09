@@ -1,5 +1,9 @@
 Include /Users/david.mikalova/.colima/ssh_config
 
+# Prefer the hybrid post-quantum key exchanges. Apple's ssh offers NIST
+# P-256 first, so a server that has ML-KEM still gets a classical exchange.
+KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+
 IdentityFile ~/.ssh/id_dmikalova
 
 Host github.com
