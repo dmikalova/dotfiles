@@ -21,6 +21,14 @@ Spaces (Mission Control):
   - Ensure exactly 2 Spaces exist: work = space 1,
     personal = space 2 (matches dot_hammerspoon/apps.lua)
 
+Google Cloud login (infrastructure repo):
+  - gcloud auth login
+  - gcloud auth application-default login
+  - gcloud auth application-default set-quota-project mklv-infrastructure
+  sops decrypts the infrastructure secrets with a Cloud KMS
+  key through these credentials, and tofu reads its state
+  with them. There is no key file to copy.
+
 Finder sidebar (no supported CLI on macOS 26):
   - Connect once to smb://den/storage (Cmd-K) and save
     the password in the keychain, then chezmoi apply

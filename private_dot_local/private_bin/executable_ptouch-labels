@@ -1,0 +1,141 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["ptouch[usb]>=1.1", "pillow"]
+# ///
+"""Print text labels on a Brother PT-P710BT (P-touch CUBE Plus).
+
+Examples:
+  ptouch-labels --dry-run C{500..504}       # render PNGs + preview.png only
+  ptouch-labels C500 C501 C599              # test print, check spacing
+  ptouch-labels C{500..599}                 # full run, auto-cut after each
+  ptouch-labels --border C5XX               # PT-D210 style rounded frame
+
+The printer must be on USB. `brew install libusb` is required.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+from ptouch import ConnectionUSB, Label
+from ptouch.printers import PTE550W
+from ptouch.tape import Tape6mm, Tape9mm, Tape12mm
+
+FONT = ("/System/Library/Fonts/Helvetica.ttc", 1)  # index 1 = Bold
+DPI = 180
+TAPES = {6: Tape6mm, 9: Tape9mm, 12: Tape12mm}
+LIBUSB = "/opt/homebrew/lib/libusb-1.0.dylib"
+
+
+class PTP710BT(PTE550W):
+    """PT-P710BT: same 128-pin raster protocol as the E550W.
+
+    It has a full auto-cutter only, no half-cutter.
+    """
+
+    USB_PRODUCT_ID = 0x20AF
+    SUPPORTS_HALF_CUT = False
+    DEFAULT_HALF_CUT = False
+
+
+def mm(px_mm: float) -> int:
+    return round(px_mm * DPI / 25.4)
+
+
+def load_font(size: int) -> ImageFont.FreeTypeFont:
+    try:
+        return ImageFont.truetype(FONT[0], size, index=FONT[1])
+    except OSError:
+        return ImageFont.load_default(size)
+
+
+def render(texts: list[str], height: int, args: argparse.Namespace) -> list[Image.Image]:
+    border_px = args.border_px if args.border else 0
+    inset = border_px + (mm(0.6) if args.border else 0)
+    font = load_font(args.font_px or round((height - 2 * inset) * 0.8))
+
+    boxes = {t: font.getbbox(t) for t in texts}
+    widest = max(b[2] - b[0] for b in boxes.values())
+    width = max(widest + 2 * (mm(args.pad_mm) + inset), mm(args.width_mm or 0))
+
+    images = []
+    for text in texts:
+        l, t, r, b = boxes[text]
+        img = Image.new("RGB", (width, height), "white")
+        draw = ImageDraw.Draw(img)
+        if args.border:
+            draw.rounded_rectangle(
+                [0, 0, width - 1, height - 1],
+                radius=args.radius_px,
+                outline="black",
+                width=border_px,
+            )
+        x = (width - (r - l)) // 2 - l
+        y = (height - (b - t)) // 2 - t
+        draw.text((x, y), text, font=font, fill="black")
+        images.append(img)
+    return images
+
+
+def save_preview(texts: list[str], images: list[Image.Image], out: Path, margin_mm: float) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    for text, img in zip(texts, images):
+        img.save(out / f"{text}.png")
+    # Strip at true tape spacing: margin_mm of blank feed on each side of every label.
+    gap = mm(margin_mm)
+    h = images[0].height
+    strip = Image.new("RGB", (sum(i.width + 2 * gap for i in images[:10]), h + 8), (230, 230, 230))
+    x = 0
+    for img in images[:10]:
+        strip.paste(Image.new("RGB", (img.width + 2 * gap, h), "white"), (x, 4))
+        strip.paste(img, (x + gap, 4))
+        x += img.width + 2 * gap
+        ImageDraw.Draw(strip).line([(x - 1, 0), (x - 1, h + 8)], fill="red")  # cut
+    strip.save(out / "preview.png")
+    print(f"Wrote {len(images)} PNGs and preview.png to {out}/ ({images[0].width / DPI * 25.4:.1f}mm wide)")
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("texts", nargs="+", help="label texts (use shell braces: C{500..599})")
+    p.add_argument("--tape", type=int, default=12, choices=TAPES, help="tape width mm (default 12)")
+    p.add_argument("--border", action="store_true", help="rounded frame like the PT-D210")
+    p.add_argument("--border-px", type=int, default=3, help="frame thickness (default 3)")
+    p.add_argument("--radius-px", type=int, default=10, help="frame corner radius (default 10)")
+    p.add_argument("--font-px", type=int, help="font size in dots (default: fit tape)")
+    p.add_argument("--pad-mm", type=float, default=1.5, help="space beside text inside label (default 1.5)")
+    p.add_argument("--width-mm", type=float, help="fixed minimum label width")
+    p.add_argument("--margin-mm", type=float, default=2.0, help="blank tape before/after each label, min 2 (default 2)")
+    p.add_argument("--no-cut", action="store_true", help="do not cut between labels (one strip)")
+    p.add_argument("--dry-run", action="store_true", help="render PNGs only, do not print")
+    p.add_argument("--out", type=Path, default=Path("labels"), help="dry-run output dir (default ./labels)")
+    args = p.parse_args()
+
+    tape = TAPES[args.tape]
+    height = PTP710BT.PIN_CONFIGS[tape].print_pins
+    images = render(args.texts, height, args)
+
+    if args.dry_run:
+        save_preview(args.texts, images, args.out, args.margin_mm)
+        return 0
+
+    # Homebrew libusb is not on the default dlopen path on Apple Silicon; pyusb caches it once loaded.
+    import usb.backend.libusb1
+
+    usb.backend.libusb1.get_backend(find_library=lambda _: LIBUSB)
+
+    printer = PTP710BT(ConnectionUSB())
+    labels = [Label(img, tape) for img in images]
+    if args.no_cut:
+        for i, label in enumerate(labels):
+            printer.print(label, margin_mm=args.margin_mm, feed=i == len(labels) - 1, auto_cut=i == len(labels) - 1)
+    else:
+        printer.print_multi(labels, margin_mm=args.margin_mm, half_cut=False)
+    print(f"Sent {len(labels)} labels.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
