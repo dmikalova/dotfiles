@@ -12,10 +12,16 @@
 # $TMPDIR/gs-validate-stacks/<branch>-<time> (or -o DIR), and
 # $TMPDIR/gs-validate-stacks/latest points at the newest run.
 #
+# The baseline worktree lives in ~/.cache/gs-validate-stacks, not in $TMPDIR:
+# macOS deletes files under $TMPDIR that nobody read for 3 days, which breaks
+# the installed packages there. Before each diff, a stack whose .sst/platform
+# lost its providers gets that folder removed, so SST installs it again. If the
+# baseline diff fails, the comparison shows NO_BASELINE, not DIFFERENT.
+#
 # Usage: gs-validate-stacks [options] [repo-dir]
 #   -s STAGES  comma list of short stages (default: sb,prod)
 #   -p STACKS  comma list of iac/<stack> names (default: every stack that has
-#              an sst:diff:<stage> script)
+#              an nx diff-<stage> target; the diff runs that target, as CI does)
 #   -b REF     also diff REF in a baseline worktree and compare (recommended:
 #              -b origin/main). The first use runs yarn install there.
 #   -o DIR     output directory
@@ -72,10 +78,40 @@ _gsvs_normalize() {
 		-e 's/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/<uuid>/g' \
 		-e 's/[0-9a-f]{32,64}/<hash>/g' \
 		-e 's/(deployment\.timestamp"\] = )[0-9]+/\1<ts>/' \
-		-e 's/^(SST [0-9.]+ ready!).*/\1/' |
+		-e 's/^(SST [0-9.]+ ready!).*/\1/' \
+		-e 's/^\(node:[0-9]+\)/(node:<pid>)/' |
 		sed -E 's/\},\{/},\
 {/g' |
-		grep -vE '^\s*$|^\s+at |^\| '
+		grep -vE '^\s*$|^\s+at |^\| ' |
+		# Node and Sentry warnings from loading the nx project graph come and go.
+		grep -vE '^\(node:<pid>\) Warning|^\(Use `node --trace-warnings|^\[@sentry/nextjs\] DEPRECATION WARNING' |
+		# The nx footer: run times and the speed advice change on every run.
+		grep -vE '^ *(Run duration|Critical path|Recoverable time):|^ *Recommendations:|^ *- (Cache|Speed up)|^ +[a-z0-9@/_-]+:diff-[a-z]+ +[0-9.]+(ms|m|s)( [0-9.]+(ms|s))?$'
+}
+
+# Compare a pair with its baseline. Prints SAME, DIFFERENT, NO_BASELINE (the
+# baseline diff failed, so there is nothing to compare) or nothing (no baseline).
+_gsvs_vs_base() {
+	local out="$1" stack="$2" stage="$3" bst
+	[[ -f "$out/baseline/$stack-$stage.log" ]] || return 0
+	bst=$(_gsvs_classify "$out/baseline/$stack-$stage.log" "$(_gsvs_base_rc "$out" "$stack" "$stage")" | cut -f1)
+	case "$bst" in
+		CHANGES | NO_CHANGES | NOISE_ONLY) ;;
+		*) print NO_BASELINE; return 0 ;;
+	esac
+	[[ -z "$(_gsvs_compare "$out" "$stack" "$stage")" ]] && print SAME || print DIFFERENT
+}
+
+# SST installs the providers into iac/<stack>/.sst/platform once. If a file
+# cleaner removed part of them, every diff fails with "Cannot find package
+# .../.sst/platform/node_modules/@pulumi/aws". Remove the folder, and SST
+# installs it again on the next run. Args: dir stack
+_gsvs_heal_platform() {
+	local platform="$1/iac/$2/.sst/platform"
+	[[ -d "$platform" ]] || return 0
+	[[ -f "$platform/node_modules/@pulumi/aws/package.json" ]] && return 0
+	echo "$2: $platform has no @pulumi/aws package, so removing it for SST to install again" >&2
+	rm -rf "$platform"
 }
 
 # Classify one log. Prints: STATUS<TAB>detail
@@ -100,6 +136,10 @@ _gsvs_classify() {
 		printf 'FAILED\t%s\n' "$(grep -E '^(Error|error)[: ]|✕' <<<"$text" | grep -v '✕ *Failed' | head -1 | cut -c1-200)"
 	elif grep -qE '➜ +No changes' <<<"$text"; then
 		printf 'NO_CHANGES\t\n'
+	elif ! grep -qE '^~  Diff' <<<"$text"; then
+		# Without the SST diff in the log there is nothing to classify (for
+		# example nx hid the task output). Do not call that NOISE_ONLY.
+		printf 'NO_OUTPUT\t%s\n' 'no SST diff in the log'
 	else
 		notable=$(_gsvs_notable "$log")
 		if [[ -z "$notable" ]]; then
@@ -147,6 +187,18 @@ _gsvs_compare() {
 	# The same lines in a different order count as the same.
 	cmp -s <(_gsvs_normalize "$out/baseline/$stack-$stage.log" "$base" | sort) \
 		<(_gsvs_normalize "$out/$stack-$stage.log" "$repo" | sort) && return 0
+	# Show the changed resources as sorted lists, so that the order does not
+	# show up as a difference. Fall back to the full log when the lists match
+	# (for example, only an error message differs).
+	local base_res branch_res
+	base_res=$(_gsvs_notable "$out/baseline/$stack-$stage.log" | sort)
+	branch_res=$(_gsvs_notable "$out/$stack-$stage.log" | sort)
+	if [[ "$base_res" != "$branch_res" ]]; then
+		diff -u --label "baseline/$stack-$stage (resources)" <(print -r -- "$base_res") \
+			--label "branch/$stack-$stage (resources)" <(print -r -- "$branch_res") |
+			tail -n +3
+		return 0
+	fi
 	diff -u \
 		--label "baseline/$stack-$stage" <(_gsvs_normalize "$out/baseline/$stack-$stage.log" "$base") \
 		--label "branch/$stack-$stage" <(_gsvs_normalize "$out/$stack-$stage.log" "$repo") |
@@ -231,7 +283,8 @@ _gsvs_report() {
 				bst="-"; cmp="-"
 				if [[ -f "$out/baseline/$stack-$stage.log" ]]; then
 					IFS=$'\t' read -r bst bdetail <<<"$(_gsvs_classify "$out/baseline/$stack-$stage.log" "$(_gsvs_base_rc "$out" "$stack" "$stage")")"
-					[[ -z "$(_gsvs_compare "$out" "$stack" "$stage")" ]] && cmp="SAME" || cmp="**DIFFERENT**"
+					cmp=$(_gsvs_vs_base "$out" "$stack" "$stage")
+					[[ "$cmp" == SAME ]] || cmp="**$cmp**"
 				fi
 				print -r -- "| $stack | $stage | $rc | ${secs}s | $st | $bst | $cmp | ${detail//|/\\|} |"
 			else
@@ -245,6 +298,13 @@ _gsvs_report() {
 			print
 			print -r -- "Values that change on every run (hashes, UUIDs, timestamps, paths) are normalized. Every line here comes from the branch. Review each one."
 			while IFS=$'\t' read -r stack stage rc secs; do
+				if [[ "$(_gsvs_vs_base "$out" "$stack" "$stage")" == NO_BASELINE ]]; then
+					print
+					print -r -- "### $stack $stage"
+					print
+					print -r -- "The baseline diff failed, so there is no comparison. See \`baseline/$stack-$stage.log\`, then rerun with \`-r $out\`."
+					continue
+				fi
 				cmp=$(_gsvs_compare "$out" "$stack" "$stage")
 				[[ -z "$cmp" ]] && continue
 				print
@@ -296,9 +356,10 @@ _gsvs_report() {
 	done <"$out/summary.tsv" | sort | uniq -c
 	if ((has_base)); then
 		print
-		print "Different from baseline:"
+		print "Different from baseline, or no baseline:"
 		while IFS=$'\t' read -r stack stage rc secs; do
-			[[ -n "$(_gsvs_compare "$out" "$stack" "$stage")" ]] && print "  $stack $stage"
+			cmp=$(_gsvs_vs_base "$out" "$stack" "$stage")
+			[[ "$cmp" == DIFFERENT || "$cmp" == NO_BASELINE ]] && print "  $stack $stage ($cmp)"
 		done <"$out/summary.tsv"
 	fi
 	print
@@ -310,11 +371,15 @@ _gsvs_base_rc() {
 	awk -F'\t' -v a="$2" -v b="$3" '$1 == a && $2 == b { rc = $3 } END { print (rc == "" ? 0 : rc) }' "$1/baseline/summary.tsv" 2>/dev/null
 }
 
-# Run one sst diff. Args: dir stack stage profile fallback log
+# Run one sst diff through the nx diff-<stage> target (as CI does). Args: dir stack stage profile fallback log
 _gsvs_diff() {
+	_gsvs_heal_platform "$1" "$2"
 	(
-		cd "$1/iac/$2" &&
-			AWS_PROFILE="$4" USE_FALLBACK_IMAGE="$5" yarn "sst:diff:$3"
+		local project
+		cd "$1" &&
+			project=$(jq -er '.name' "iac/$2/package.json") &&
+			AWS_PROFILE="$4" USE_FALLBACK_IMAGE="$5" NX_DAEMON=false NX_TUI=false \
+				yarn exec nx run "$project:diff-$3" --skip-nx-cache --output-style=static
 	) >"$6" 2>&1 </dev/null
 }
 
@@ -337,8 +402,10 @@ _gsvs_baseline() {
 	else
 		git -C "$wt" checkout --quiet --detach "$sha" >&2 || return 1
 	fi
-	if [[ ! -f "$wt/.gsvs-installed" || "$(<"$wt/.gsvs-installed")" != "$(git -C "$wt" rev-parse HEAD:yarn.lock)" ]]; then
-		echo "Installing dependencies in the baseline worktree (first run or yarn.lock changed)..." >&2
+	# Install again when yarn.lock changed, or when node_modules lost its state file.
+	if [[ ! -f "$wt/.gsvs-installed" || ! -f "$wt/node_modules/.yarn-state.yml" ||
+		"$(<"$wt/.gsvs-installed")" != "$(git -C "$wt" rev-parse HEAD:yarn.lock)" ]]; then
+		echo "Installing dependencies in the baseline worktree (first run, yarn.lock changed or node_modules incomplete)..." >&2
 		(cd "$wt" && yarn install >"$root/baseline-install.log" 2>&1) || {
 			echo "yarn install failed in $wt, see $root/baseline-install.log" >&2
 			return 1
@@ -468,7 +535,7 @@ gs-validate-stacks() {
 		fi
 		for p in $stacks; do
 			for s in $stages; do
-				jq -e --arg k "sst:diff:$s" '.scripts[$k]' "iac/$p/package.json" >/dev/null 2>&1 && pairs+=("$p:$s")
+				jq -e --arg k "diff-$s" '.nx.targets[$k]' "iac/$p/package.json" >/dev/null 2>&1 && pairs+=("$p:$s")
 			done
 		done
 	fi
@@ -485,7 +552,11 @@ gs-validate-stacks() {
 
 	local base_wt=""
 	if [[ -n "$base_ref" ]]; then
-		base_wt=$(_gsvs_baseline "$repo" "$base_ref" "$root") || return 1
+		# Keep the baseline worktree out of $TMPDIR (see the header).
+		local cache="${XDG_CACHE_HOME:-$HOME/.cache}/gs-validate-stacks"
+		mkdir -p "$cache"
+		git -C "$repo" worktree prune
+		base_wt=$(_gsvs_baseline "$repo" "$base_ref" "$cache") || return 1
 		mkdir -p "$out/baseline"
 		echo "Baseline: $base_ref at $(git -C "$base_wt" rev-parse --short HEAD) in $base_wt"
 	fi
@@ -556,7 +627,8 @@ gs-validate-stacks() {
 			brc=$?
 			_gsvs_record "$out/baseline/summary.tsv" "$stack" "$s" "$brc" "$((SECONDS - start))"
 			IFS=$'\t' read -r bst bdetail <<<"$(_gsvs_classify "$out/baseline/$stack-$s.log" "$brc")"
-			[[ -z "$(_gsvs_compare "$out" "$stack" "$s")" ]] && cmp="| base $bst, SAME" || cmp="| base $bst, DIFFERENT"
+			cmp="| base $bst, $(_gsvs_vs_base "$out" "$stack" "$s")"
+			[[ "$bst" == FAILED ]] && cmp="$cmp ($bdetail)"
 		fi
 
 		printf '[%d/%d] %-26s %-5s %-10s EXIT=%-3s %4ss  %s %s %s\n' "$i" "${#pairs}" "$stack" "$s" "$profile" "$rc" "$secs" "$st" "$detail" "$cmp"
