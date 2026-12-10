@@ -27,6 +27,19 @@
   check flags, why the code can't reasonably satisfy it, and what the
   exception would be, with the exact lines, so the human can decide.
 
+# Commenting Rules
+
+- **No "what" comments:** Never narrate code behavior or restate variable or
+  function names.
+- **No metadata:** Never include ticket numbers, dates, author names, or
+  changelogs in comments.
+- **Why-only inline comments:** Write inline comments only to explain
+  non-obvious business logic, edge cases, invariants, or workarounds.
+- **Style:** Use active voice, imperative mood, and complete sentences under
+  20 words.
+- **Docstrings:** Write docstrings only on public APIs and exported functions.
+  Use a single imperative summary line.
+
 # Pull Request Rules
 
 - **Assign the user:** When you create a pull request on behalf of the user,
