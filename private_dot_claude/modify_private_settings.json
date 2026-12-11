@@ -6,8 +6,13 @@
 {{- /* No agent attribution in commits or pull requests. */ -}}
 {{- $s = setValueAtPath "attribution.commit" "" $s -}}
 {{- $s = setValueAtPath "attribution.pr" "" $s -}}
-{{- /* Agents use the shell tools and node for one-off scripts, not Python. */ -}}
-{{- $deny := list "Bash(python:*)" "Bash(python3:*)" -}}
+{{- /* Agents may run Python. Remove the old python ask and deny rules. */ -}}
+{{- $python := list "Bash(python:*)" "Bash(python3:*)" -}}
 {{- $perms := get $s "permissions" | default dict -}}
-{{- $s = setValueAtPath "permissions.deny" (concat (get $perms "deny" | default list) $deny | uniq) $s -}}
+{{- range $key := list "ask" "deny" -}}
+{{-   $rules := get $perms $key | default list -}}
+{{-   range $python -}}{{- $rules = without $rules . -}}{{- end -}}
+{{-   if $rules -}}{{- $_ := set $perms $key $rules -}}{{- else -}}{{- $_ := unset $perms $key -}}{{- end -}}
+{{- end -}}
+{{- if $perms -}}{{- $_ := set $s "permissions" $perms -}}{{- else -}}{{- $_ := unset $s "permissions" -}}{{- end -}}
 {{ toPrettyJson "  " $s }}
