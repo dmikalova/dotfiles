@@ -1,0 +1,462 @@
+#!/usr/bin/env bash
+# Deploy the goodship staging account (266438516248) from a laptop, one stack or all.
+#
+# Usage: gs-deploy-stg [options] <stack|all>
+#   <stack>        deploy one iac/<stack>, with its images
+#   all            deploy every staging stack in DAG order
+#   -f STACK       with all: start at STACK (resume after a failure)
+#   -P PROFILE     the AWS profile (default: stg-admin)
+#   -n             dry run: print the plan, deploy nothing
+#   -l             list the staging stacks in DAG order and exit
+#   -h             show this help
+#
+# Run it from anywhere inside a goodship worktree. It uses the code at HEAD of
+# that worktree, so check out the commit you want to deploy (usually origin/main).
+#
+# For each stack, the script builds and pushes the stack's images, then runs
+# `yarn exec nx run <project>:deploy-stg` (sst deploy --stage staging). The images
+# build with the Buildkite scripts in .buildkite/scripts, with the stg arguments.
+# An image tag that is already in ECR does not build again. The run stops at the
+# first error and prints the resume command.
+#
+# This script replaces scripts/deploy-stg.sh, which DIP-4184 removed from the
+# repo (e05c3e624b). It lives in dotfiles until Buildkite can deploy staging.
+#
+# Deploy order (DAG). A stack deploys only after every stack on a lower level.
+#   L0  foundation
+#   L1  vendors/launch-darkly                   (not in the repo yet: skipped)
+#       -> fill gate: every stg/ secret in Secrets Manager has a value
+#   L2  database                                (not in the repo yet: skipped)
+#   L3  platform
+#   L4  lambdas, internal-apps
+#   L5  temporal, auth, onboarding-web, webapp, scenario-solver, async-op, dive,
+#       gen-sb, laney, discussions, laney-tasks-web, meridian-recommendations,
+#       rfp-pricing-engine, motherduck, data-pipeline
+#   L6  data-intake, api, integrations-api
+#   L7  async-ops-worker, laney-tasks
+# Not deployed: gurobi-compute-cluster (prod only), remote-envs (sb only).
+#
+# Prerequisites:
+#   - An AWS SSO session for PROFILE. The script runs `aws sso login` if needed.
+#   - git, jq, yarn, gh.
+#   - For a stack with images: docker with buildx, and docker-credential-ecr-login
+#     (brew install docker-credential-helper-ecr).
+#   - A clean git tree. ECR tags contain the commit SHA and are immutable, so an
+#     image must contain only committed code.
+#
+# Examples:
+#   gs-deploy-stg -n foundation        # show what would run
+#   gs-deploy-stg foundation           # deploy foundation
+#   gs-deploy-stg all -f platform      # deploy platform and every stack after it
+set -euo pipefail
+
+STG_ACCOUNT_ID=266438516248
+STG_REGION=us-west-2
+STG_REGISTRY="${STG_ACCOUNT_ID}.dkr.ecr.${STG_REGION}.amazonaws.com"
+# iac/foundation names the app repository from ECR_REPO_NAME (libs/infra/shared/src/params.ts).
+STG_APP_REPOSITORY=goodship-stg-container-assets
+STG_WORKERS_REPOSITORY=stg-temporal-workers-repo
+BK_SCRIPTS=.buildkite/scripts
+
+# The DAG, one row per stack: stack;level;codegen;images.
+# Keep the images in step with iac_stack_rows and emit_build in
+# .buildkite/scripts/generate-continuation.sh.
+STACKS="
+foundation;0;;
+vendors/launch-darkly;1;;
+database;2;;
+platform;3;;
+lambdas;4;codegen;laney-file-io-lambda
+internal-apps;4;codegen;goodship-admin
+temporal;5;;temporal-codec-server db-ops-worker insight-pipeline-worker laney-reflector-worker laney-knowledge-worker laney-evals-worker orchestration-worker
+auth;5;;auth
+onboarding-web;5;;onboarding-web
+webapp;5;codegen;nextjs
+scenario-solver;5;;scenario-solver
+async-op;5;codegen;
+dive;5;;dive-web
+gen-sb;5;;gen-sb gen-sb-worker
+laney;5;;laney-web laney-api
+discussions;5;;discussions-web
+laney-tasks-web;5;;laney-tasks-web
+meridian-recommendations;5;;meridian-recommendations
+rfp-pricing-engine;5;;rfp-pricing-engine rfp-pricing-engine-worker
+motherduck;5;codegen;motherduck-worker
+data-pipeline;5;codegen;data-pipeline-worker
+data-intake;6;;
+api;6;;api
+integrations-api;6;;integrations-api
+async-ops-worker;7;;async-ops-worker
+laney-tasks;7;;laney-tasks-worker
+"
+
+# The web app stacks skip their service unless their flag is true. Every image
+# of a stack builds before its deploy, so every flag is true.
+WEB_DEPLOY_FLAGS="DISCUSSIONS_WEB_DEPLOY DIVE_WEB_DEPLOY GEN_SB_DEPLOY LANEY_TASKS_WEB_DEPLOY AUTH_DEPLOY API_DEPLOY
+LANEY_WEB_DEPLOY LANEY_API_DEPLOY MERIDIAN_RECOMMENDATIONS_DEPLOY RFP_PRICING_ENGINE_DEPLOY ONBOARDING_WEB_DEPLOY"
+
+usage() {
+  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+}
+
+die() {
+  echo "ERROR: $*" >&2
+  exit 1
+}
+
+stack_names() {
+  echo "$STACKS" | sed '/^$/d' | cut -d';' -f1
+}
+
+stack_row() { # stack
+  echo "$STACKS" | grep "^${1};" || true
+}
+
+# ---------------------------------------------------------------------------
+# Arguments
+
+FROM=""
+DRY_RUN=false
+export AWS_PROFILE="${AWS_PROFILE_STG:-stg-admin}"
+while getopts ":f:P:nlh" opt; do
+  case "$opt" in
+  f) FROM="$OPTARG" ;;
+  P) AWS_PROFILE="$OPTARG" ;;
+  n) DRY_RUN=true ;;
+  l)
+    stack_names
+    exit 0
+    ;;
+  h)
+    usage
+    exit 0
+    ;;
+  :) die "-${OPTARG} needs a value" ;;
+  *) die "unknown option: -${OPTARG}" ;;
+  esac
+done
+shift $((OPTIND - 1))
+TARGET="${1:-}"
+[ -n "$TARGET" ] || {
+  usage
+  exit 1
+}
+# Also accept `all -f STACK` (options after the target).
+shift
+OPTIND=1
+while getopts ":f:P:n" opt; do
+  case "$opt" in
+  f) FROM="$OPTARG" ;;
+  P) AWS_PROFILE="$OPTARG" ;;
+  n) DRY_RUN=true ;;
+  *) die "unknown option after ${TARGET}" ;;
+  esac
+done
+
+case "$TARGET" in
+all)
+  if [ -n "$FROM" ]; then
+    [ -n "$(stack_row "$FROM")" ] || die "-f ${FROM} is not a staging stack. Stacks: $(stack_names | tr '\n' ' ')"
+    SELECTED="$(stack_names | awk -v from="$FROM" '$0 == from { found = 1 } found')"
+  else
+    SELECTED="$(stack_names)"
+  fi
+  ;;
+*)
+  [ -z "$FROM" ] || die "-f is only valid with all"
+  [ -n "$(stack_row "$TARGET")" ] || die "${TARGET} is not a staging stack. Stacks: $(stack_names | tr '\n' ' ')"
+  SELECTED="$TARGET"
+  ;;
+esac
+
+# ---------------------------------------------------------------------------
+# Preflight
+
+TOPLEVEL="$(git rev-parse --show-toplevel 2>/dev/null)" || die "run this inside a goodship worktree"
+cd "$TOPLEVEL"
+[ -x scripts/check-aws-account.sh ] && [ -d "$BK_SCRIPTS" ] && [ -d iac/foundation ] ||
+  die "${TOPLEVEL} is not a goodship worktree"
+
+# In `all`, skip a stack that is not in the repo yet. One named stack must exist.
+PLAN=""
+for stack in $SELECTED; do
+  if [ -f "iac/${stack}/package.json" ]; then
+    PLAN="${PLAN}${stack}"$'\n'
+  elif [ "$TARGET" = "all" ]; then
+    echo "skip: iac/${stack} is not in the repo yet" >&2
+  else
+    die "iac/${stack}/package.json does not exist"
+  fi
+done
+PLAN="$(echo "$PLAN" | sed '/^$/d')"
+
+SHA="$(git rev-parse HEAD)"
+echo "Staging deploy plan at $(git log -1 --format='%h %s' HEAD)"
+echo "AWS profile: ${AWS_PROFILE}"
+for stack in $PLAN; do
+  row="$(stack_row "$stack")"
+  echo "  L$(echo "$row" | cut -d';' -f2) ${stack}  images: $(echo "$row" | cut -d';' -f4)"
+done
+if [ "$DRY_RUN" = "true" ]; then
+  echo "Dry run: nothing deployed."
+  exit 0
+fi
+
+require_tools() { # tool...
+  local tool
+  for tool in "$@"; do
+    command -v "$tool" >/dev/null 2>&1 || die "${tool} is not on PATH. See the prerequisites: gs-deploy-stg -h"
+  done
+}
+require_tools aws git jq yarn
+
+# .buildkit-next-cache is the nextjs build cache directory that the nextjs image build makes.
+DIRTY="$(git status --porcelain -- . ':(exclude).buildkit-next-cache')"
+[ -z "$DIRTY" ] || die "the git tree is not clean. Commit the changes first:
+${DIRTY}"
+
+# The stg URLs in the .buildkite/scripts stg cases come from this domain.
+grep -q "stg: 'stg.goodship.io'" libs/infra/shared/src/params.ts ||
+  die "R53_DOMAIN_NAME.stg in libs/infra/shared/src/params.ts is not stg.goodship.io. Update APP_BASE_URL and ADMIN_UI_URL in the stg cases of ${BK_SCRIPTS}/build-and-push*.sh, then update this check."
+
+aws sts get-caller-identity >/dev/null 2>&1 || aws sso login --profile "$AWS_PROFILE"
+scripts/check-aws-account.sh stg
+
+# .yarnrc.yml reads GITHUB_PACKAGE_TOKEN or GITHUB_TOKEN, so every yarn command
+# needs one of them. build-base-image.sh also reads GITHUB_TOKEN.
+GITHUB_TOKEN="${GITHUB_TOKEN:-${GITHUB_PACKAGE_TOKEN:-$(gh auth token 2>/dev/null || true)}}"
+[ -n "$GITHUB_TOKEN" ] || die "set GITHUB_TOKEN (read:packages), or log in with gh"
+export GITHUB_TOKEN
+
+# The Buildkite build scripts read the commit, the branch (the buildx cache
+# prefix) and the cache bucket from the Buildkite environment. foundation makes
+# the bucket; a cache write that fails does not fail the image.
+export BUILDKITE_COMMIT="$SHA"
+BUILDKITE_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+export BUILDKITE_BRANCH
+export BUILDKITE_PLUGIN_S3_CACHE_BUCKET="stg-goodship-circleci"
+export BASE_IMAGE_REPOSITORY="${BASE_IMAGE_REPOSITORY:-${STG_REGISTRY}/${STG_APP_REPOSITORY}}"
+# The base images build with `docker build`, which uses the host platform. ECS and
+# Lambda run linux/amd64, and the app images build for linux/amd64.
+export DOCKER_DEFAULT_PLATFORM=linux/amd64
+# The deploy finds each image by this commit (libs/infra/shared/src/utils/git.ts).
+export NEXT_PUBLIC_COMMIT_SHA="$SHA"
+for flag in $WEB_DEPLOY_FLAGS; do
+  export "${flag}=true"
+done
+
+CURRENT_STACK=""
+CODEGEN_DONE=false
+IMAGE_TOOLS_DONE=false
+IMAGE_VARS_DONE=false
+BASE_IMAGES_DONE=false
+FILL_GATE_DONE=false
+
+restore_env_production() {
+  # pre-build-setup.sh (sourced by build-and-push.sh) appends to this tracked file.
+  git diff --quiet -- nextjs/.env.production || git checkout -- nextjs/.env.production
+}
+
+on_exit() {
+  local status=$?
+  restore_env_production
+  if [ "$status" -ne 0 ] && [ -n "$CURRENT_STACK" ]; then
+    echo >&2
+    echo "FAILED at stack: ${CURRENT_STACK}" >&2
+    echo "SST logs: ${TOPLEVEL}/iac/${CURRENT_STACK}/.sst/log/" >&2
+    if [ "$TARGET" = "all" ]; then
+      echo "Resume:   gs-deploy-stg all -f ${CURRENT_STACK}" >&2
+    else
+      echo "Retry:    gs-deploy-stg ${CURRENT_STACK}" >&2
+    fi
+  fi
+}
+trap on_exit EXIT
+
+# ---------------------------------------------------------------------------
+# Steps
+
+ensure_codegen() {
+  [ "$CODEGEN_DONE" = "false" ] || return 0
+  echo "--- yarn install and codegen"
+  yarn install --immutable
+  # Repo-root codegen, as in .buildkite/scripts/prologue.sh.
+  yarn codegen
+  CODEGEN_DONE=true
+}
+
+ensure_image_tools() {
+  [ "$IMAGE_TOOLS_DONE" = "false" ] || return 0
+  require_tools docker docker-credential-ecr-login
+  docker buildx version >/dev/null 2>&1 || die "docker buildx is not available"
+  IMAGE_TOOLS_DONE=true
+}
+
+# Buildkite publishes these as build meta-data; the same scripts make them here.
+ensure_image_vars() {
+  [ "$IMAGE_VARS_DONE" = "false" ] || return 0
+  DUCKDB_VERSION="$(bash "${BK_SCRIPTS}/duckdb-extension-version.sh")"
+  export DUCKDB_VERSION
+  IMG_TAG_TEMPORAL_CODEC="$(bash "${BK_SCRIPTS}/compute-temporal-codec-hash.sh")"
+  export IMG_TAG_TEMPORAL_CODEC
+  IMAGE_VARS_DONE=true
+}
+
+ensure_base_images() {
+  [ "$BASE_IMAGES_DONE" = "false" ] || return 0
+  "${BK_SCRIPTS}/build-base-image.sh" builder
+  "${BK_SCRIPTS}/build-base-image.sh" release
+  BASE_IMAGES_DONE=true
+}
+
+# The fill gate: a stack on level 2 or higher may read any stg/ secret, so every
+# stg/ secret must have a value first.
+check_fill_gate() {
+  [ "$FILL_GATE_DONE" = "false" ] || return 0
+  echo "--- fill gate: every stg/ secret has a value"
+  local empty
+  empty="$(aws secretsmanager list-secrets --region "$STG_REGION" \
+    --filters Key=name,Values=stg/ \
+    --query 'SecretList[?!SecretVersionsToStages].Name' --output text)"
+  [ -z "$empty" ] || die "these secrets have no value. Fill them, then run again:
+$(echo "$empty" | tr '\t' '\n')"
+  FILL_GATE_DONE=true
+}
+
+build_generic() { # app repository dockerfile tag [docker build args...]
+  local app="$1"
+  shift
+  BUILDX_CACHE_NAME="$app" "${BK_SCRIPTS}/build-and-push.sh" stg "$@"
+}
+
+# One image app, with the repository, Dockerfile, tag and build args of
+# emit_build in .buildkite/scripts/generate-continuation.sh.
+build_image() { # app
+  local app="$1"
+  local duckdb="DUCKDB_VERSION=${DUCKDB_VERSION}"
+  echo "--- image: ${app}"
+  case "$app" in
+  nextjs) "${BK_SCRIPTS}/build-and-push-nextjs.sh" stg ;;
+  goodship-admin)
+    # build-and-push-goodship-admin.sh sources prologue.sh, which installs a
+    # Linux Node for a Buildkite agent. ensure_codegen already ran the install
+    # and the codegen, so call build-and-push.sh with the same arguments.
+    build_generic "$app" "$STG_APP_REPOSITORY" tools/goodship-admin/Dockerfile "goodship-admin-${SHA}" \
+      --build-arg "COMMIT_SHA=${SHA}" --build-arg APP_ENV=staging
+    ;;
+  scenario-solver) bash "${BK_SCRIPTS}/build-and-push-scenario-solver.sh" stg ;;
+  auth | onboarding-web | dive-web | gen-sb | laney-web | discussions-web | laney-tasks-web | meridian-recommendations | rfp-pricing-engine)
+    "${BK_SCRIPTS}/build-and-push-next-app.sh" stg "$app"
+    ;;
+  laney-api)
+    build_generic "$app" "$STG_APP_REPOSITORY" apps/laney-api/laney-api.dockerfile "${app}-${SHA}" --build-arg "$duckdb"
+    ;;
+  api)
+    build_generic "$app" "$STG_APP_REPOSITORY" apps/api/api.dockerfile "${app}-${SHA}" --build-arg "$duckdb"
+    ;;
+  integrations-api)
+    build_generic "$app" stg-integrations-api-repo apps/integrations-api/integrations-api.dockerfile "${app}-${SHA}"
+    ;;
+  temporal-codec-server)
+    build_generic "$app" stg-temporal-codec-server-repo apps/temporal-codec-server/temporal-codec-server.dockerfile \
+      "$IMG_TAG_TEMPORAL_CODEC"
+    ;;
+  insight-pipeline-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/insight-pipeline/insightPipelineWorker.dockerfile "${app}-${SHA}"
+    ;;
+  laney-evals-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/laney-evals-worker/laneyEvalsWorker.dockerfile "${app}-${SHA}"
+    ;;
+  laney-knowledge-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/laney-knowledge-worker/laneyKnowledgeWorker.dockerfile \
+      "${app}-${SHA}"
+    ;;
+  laney-tasks-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/laney-tasks-worker/laneyTasksWorker.dockerfile "${app}-${SHA}"
+    ;;
+  db-ops-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/db-ops-worker/dbOpsWorker.dockerfile "${app}-${SHA}" \
+      --build-arg "$duckdb"
+    ;;
+  laney-reflector-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/laney-reflector-worker/laneyReflectorWorkerWorker.dockerfile \
+      "${app}-${SHA}" --build-arg "$duckdb"
+    ;;
+  orchestration-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/orchestration-worker/orchestrationWorker.dockerfile \
+      "${app}-${SHA}" --build-arg "$duckdb"
+    ;;
+  async-ops-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/async-operations/asyncOpsWorker.dockerfile "${app}-${SHA}" \
+      --build-arg NODE_MAX_MEMORY=6144 --build-arg "$duckdb"
+    ;;
+  rfp-pricing-engine-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/rfp-pricing-engine-worker/rfpPricingEngineWorker.dockerfile \
+      "${app}-${SHA}"
+    ;;
+  gen-sb-worker)
+    build_generic "$app" "$STG_WORKERS_REPOSITORY" apps/gen-sb-worker/genSbWorker.dockerfile "${app}-${SHA}" \
+      --build-arg "$duckdb"
+    ;;
+  motherduck-worker)
+    build_generic "$app" stg-motherduck-worker-repo apps/motherduck/motherduckWorker.dockerfile "${app}-${SHA}" \
+      --build-arg "$duckdb"
+    ;;
+  data-pipeline-worker)
+    build_generic "$app" stg-data-pipeline-worker-repo apps/data-pipeline/dataPipelineWorker.dockerfile "${app}-${SHA}" \
+      --build-arg "$duckdb"
+    ;;
+  laney-file-io-lambda)
+    # Lambda rejects the attestation manifest list, so no provenance. The tag is the bare commit.
+    build_generic "$app" stg-laney-file-io-lambda-repo apps/laney-file-io-lambda/laneyFileIoLambda.dockerfile "$SHA" \
+      --provenance=false
+    ;;
+  *) die "no image build for ${app}. Add it to build_image (see emit_build in generate-continuation.sh)." ;;
+  esac
+  restore_env_production
+}
+
+deploy_stack() { # stack
+  local stack="$1" row level codegen images package project
+  row="$(stack_row "$stack")"
+  level="$(echo "$row" | cut -d';' -f2)"
+  codegen="$(echo "$row" | cut -d';' -f3)"
+  images="$(echo "$row" | cut -d';' -f4)"
+
+  package="iac/${stack}/package.json"
+  project="$(jq -r .name "$package")"
+  jq -e '.nx.targets["deploy-stg"]' "$package" >/dev/null || die "${package} has no deploy-stg target"
+
+  [ "$level" -lt 2 ] || check_fill_gate
+  [ -z "$codegen" ] || ensure_codegen
+
+  local app
+  for app in $images; do
+    ensure_image_tools
+    ensure_image_vars
+    # The scenario-solver image does not build from the base images.
+    [ "$app" = "scenario-solver" ] || ensure_base_images
+    build_image "$app"
+  done
+
+  echo "--- deploy: ${project} (deploy-stg)"
+  DEPLOYMENT_TIMESTAMP="$(($(date +%s) * 1000))"
+  export DEPLOYMENT_TIMESTAMP
+  NX_DAEMON=false NX_TUI=false yarn exec nx run "${project}:deploy-stg"
+}
+
+# ---------------------------------------------------------------------------
+# Walk
+
+TOTAL="$(echo "$PLAN" | wc -l | tr -d ' ')"
+INDEX=0
+for stack in $PLAN; do
+  INDEX=$((INDEX + 1))
+  CURRENT_STACK="$stack"
+  echo
+  echo "=== [${INDEX}/${TOTAL}] ${stack}"
+  deploy_stack "$stack"
+done
+CURRENT_STACK=""
+echo
+echo "Deployed to staging: $(echo "$PLAN" | tr '\n' ' ')"
