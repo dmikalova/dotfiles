@@ -9,7 +9,8 @@ echo "configuring print presets"
 preset="Proxy Printing"
 
 # Write the preset into the domain of one CUPS queue. The domain carries the
-# queue name, so each queue needs its own copy.
+# queue name, so each queue needs its own copy. Arguments: queue, settings, PPD
+# paper code, paper display name, margin in points, Tioga paper name, paper name.
 write_preset() {
   domain=com.apple.print.custompresets.forprinter.$1
   defaults write "$domain" "$preset" "
@@ -34,11 +35,11 @@ $2
 				<key>PMPPDTranslationStringPaperName</key>
 				<string>$4</string>
 				<key>PMTiogaPaperName</key>
-				<string>tabloid</string>
+				<string>$6</string>
 				<key>com.apple.print.PaperInfo.PMCustomPaper</key>
 				<false/>
 				<key>com.apple.print.PaperInfo.PMPaperName</key>
-				<string>tabloid</string>
+				<string>$7</string>
 				<key>com.apple.print.PaperInfo.PMUnadjustedPageRect</key>
 				<array>
 					<integer>0</integer>
@@ -88,9 +89,10 @@ write_preset EPSON_ET_8550_Series '
 		<key>MediaType</key>
 		<string>photographic-glossy</string>
 		<key>cupsPrintQuality</key>
-		<string>High</string>' Tabloid Tabloid 8.50390625
+		<string>High</string>' Tabloid Tabloid 8.50390625 tabloid tabloid
 
-# The USB queue uses the Epson driver, which takes numeric codes from its PPD:
+# The USB queue uses the Epson driver, which takes numeric codes from its PPD
+# and its own paper names:
 # EPIJ_FdSo 0 is the rear paper feeder, EPIJ_Medi 145 is Photo Paper Glossy,
 # EPIJ_Qual 307 is Best Quality and EPIJ_Size 35 is 11 x 17 in.
 write_preset EPSON_ET_8550_Series_2 '
@@ -110,5 +112,11 @@ write_preset EPSON_ET_8550_Series_2 '
 		<string>307</string>
 		<key>EPIJ_Size</key>
 		<string>35</string>
+		<key>EPIJ_PageSize</key>
+		<string>EPUS_B</string>
+		<key>EPIJ_PageRegion</key>
+		<string>EPUS_B</string>
 		<key>PageSize</key>
-		<string>EPUS_B</string>' EPUS_B "11 x 17 in" 8.4
+		<string>EPUS_B</string>
+		<key>com.apple.print.PageToPaperMappingMediaName</key>
+		<string>EPUS_B</string>' EPUS_B "11 x 17 in" 8.4 EPUS_B "11 x 17 in"
