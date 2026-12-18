@@ -6,29 +6,21 @@ set -eu
 
 echo "configuring print presets"
 
-# The domain carries the CUPS queue name. An AirPrint queue for the ET-8550
-# gets this name. A USB queue gets a different name and does not see the preset.
-domain=com.apple.print.custompresets.forprinter.EPSON_ET_8550_Series
 preset="Proxy Printing"
 
-# Card proxies: 11 x 17 glossy card stock, one sheet at a time from the rear
-# feed, one side per pass for the hand duplex.
-defaults write "$domain" "$preset" '
+# Write the preset into the domain of one CUPS queue. The domain carries the
+# queue name, so each queue needs its own copy.
+write_preset() {
+  domain=com.apple.print.custompresets.forprinter.$1
+  defaults write "$domain" "$preset" "
 <dict>
 	<key>com.apple.print.preset.behavior</key>
 	<integer>0</integer>
 	<key>com.apple.print.preset.id</key>
-	<string>Proxy Printing</string>
+	<string>$preset</string>
 	<key>com.apple.print.preset.settings</key>
 	<dict>
-		<key>Duplex</key>
-		<string>None</string>
-		<key>DuplexBindingEdge</key>
-		<integer>2</integer>
-		<key>InputSlot</key>
-		<string>rear</string>
-		<key>MediaType</key>
-		<string>photographic-glossy</string>
+$2
 		<key>com.apple.print.PageToPaperMappingAllowScalingUp</key>
 		<true/>
 		<key>com.apple.print.PrintSettings.PMDuplexing</key>
@@ -38,9 +30,9 @@ defaults write "$domain" "$preset" '
 			<key>paperInfo</key>
 			<dict>
 				<key>PMPPDPaperCodeName</key>
-				<string>Tabloid</string>
+				<string>$3</string>
 				<key>PMPPDTranslationStringPaperName</key>
-				<string>Tabloid</string>
+				<string>$4</string>
 				<key>PMTiogaPaperName</key>
 				<string>tabloid</string>
 				<key>com.apple.print.PaperInfo.PMCustomPaper</key>
@@ -51,18 +43,18 @@ defaults write "$domain" "$preset" '
 				<array>
 					<integer>0</integer>
 					<integer>0</integer>
-					<real>1206.9921875</real>
-					<real>774.99219417572021</real>
+					<real>$(echo "1224 - 2 * $5" | bc)</real>
+					<real>$(echo "792 - 2 * $5" | bc)</real>
 				</array>
 				<key>com.apple.print.PaperInfo.PMUnadjustedPaperRect</key>
 				<array>
-					<real>-8.50390625</real>
-					<real>-8.5038995742797852</real>
-					<real>1215.49609375</real>
-					<real>783.49610042572021</real>
+					<real>-$5</real>
+					<real>-$5</real>
+					<real>$(echo "1224 - $5" | bc)</real>
+					<real>$(echo "792 - $5" | bc)</real>
 				</array>
 				<key>com.apple.print.PaperInfo.ppd.PMPaperName</key>
-				<string>Tabloid</string>
+				<string>$3</string>
 				<key>com.apple.print.ticket.APIVersion</key>
 				<string>01.00</string>
 				<key>com.apple.print.ticket.type</key>
@@ -70,15 +62,53 @@ defaults write "$domain" "$preset" '
 			</dict>
 		</dict>
 		<key>com.apple.print.preset.displayName</key>
-		<string>Tabloid</string>
-		<key>cupsPrintQuality</key>
-		<string>High</string>
+		<string>$4</string>
 	</dict>
-</dict>'
+</dict>"
 
-# The print dialog lists only the presets in this array.
-if ! defaults read "$domain" com.apple.print.customPresetsInfo 2>/dev/null |
-  grep -q "PresetName = \"$preset\""; then
-  defaults write "$domain" com.apple.print.customPresetsInfo -array-add \
-    "<dict><key>PresetBehavior</key><integer>0</integer><key>PresetName</key><string>$preset</string></dict>"
-fi
+  # The print dialog lists only the presets in this array.
+  if ! defaults read "$domain" com.apple.print.customPresetsInfo 2>/dev/null |
+    grep -q "PresetName = \"$preset\""; then
+    defaults write "$domain" com.apple.print.customPresetsInfo -array-add \
+      "<dict><key>PresetBehavior</key><integer>0</integer><key>PresetName</key><string>$preset</string></dict>"
+  fi
+}
+
+# Card proxies: 11 x 17 glossy card stock, one sheet at a time from the rear
+# feed, one side per pass for the hand duplex.
+
+# The AirPrint queue (Wi-Fi) uses the IPP option names.
+write_preset EPSON_ET_8550_Series '
+		<key>Duplex</key>
+		<string>None</string>
+		<key>DuplexBindingEdge</key>
+		<integer>2</integer>
+		<key>InputSlot</key>
+		<string>rear</string>
+		<key>MediaType</key>
+		<string>photographic-glossy</string>
+		<key>cupsPrintQuality</key>
+		<string>High</string>' Tabloid Tabloid 8.50390625
+
+# The USB queue uses the Epson driver, which takes numeric codes from its PPD:
+# EPIJ_FdSo 0 is the rear paper feeder, EPIJ_Medi 145 is Photo Paper Glossy,
+# EPIJ_Qual 306 is High Quality and EPIJ_Size 35 is 11 x 17 in.
+write_preset EPSON_ET_8550_Series_2 '
+		<key>EPIJ_DSPr</key>
+		<string>0</string>
+		<key>EPIJ_DbSidBin</key>
+		<string>0</string>
+		<key>EPIJ_FdSo</key>
+		<string>0</string>
+		<key>EPIJ_PSrc</key>
+		<string>2</string>
+		<key>EPIJ_Medi</key>
+		<string>145</string>
+		<key>MediaType</key>
+		<string>145</string>
+		<key>EPIJ_Qual</key>
+		<string>306</string>
+		<key>EPIJ_Size</key>
+		<string>35</string>
+		<key>PageSize</key>
+		<string>EPUS_B</string>' EPUS_B "11 x 17 in" 8.4
