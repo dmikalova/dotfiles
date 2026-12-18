@@ -92,7 +92,7 @@ write_preset EPSON_ET_8550_Series '
 
 # The USB queue uses the Epson driver, which takes numeric codes from its PPD:
 # EPIJ_FdSo 0 is the rear paper feeder, EPIJ_Medi 145 is Photo Paper Glossy,
-# EPIJ_Qual 306 is High Quality and EPIJ_Size 35 is 11 x 17 in.
+# EPIJ_Qual 307 is Best Quality and EPIJ_Size 35 is 11 x 17 in.
 write_preset EPSON_ET_8550_Series_2 '
 		<key>EPIJ_DSPr</key>
 		<string>0</string>
@@ -107,7 +107,7 @@ write_preset EPSON_ET_8550_Series_2 '
 		<key>MediaType</key>
 		<string>145</string>
 		<key>EPIJ_Qual</key>
-		<string>306</string>
+		<string>307</string>
 		<key>EPIJ_Size</key>
 		<string>35</string>
 		<key>PageSize</key>
