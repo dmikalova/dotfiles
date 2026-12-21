@@ -1,0 +1,4124 @@
+{
+  "$schema": "https://cyboard.digital/schemas/studio-config/v1",
+  "format": "cyboard-studio-config",
+  "formatVersion": 1,
+  "exportedAt": "2026-12-21T05:01:07.121Z",
+  "generator": {
+    "app": "cyboard-studio",
+    "appVersion": "0.3.1"
+  },
+  "device": {
+    "name": "Imprint",
+    "serialNumber": "4ab4f62126dd215f",
+    "protocolVersion": null,
+    "firmwareVersion": "2026.12.01"
+  },
+  "physicalLayout": {
+    "name": "Imprint Letters Only (5-key Bottom Row)",
+    "keyCount": 58,
+    "activeOnExport": true
+  },
+  "behaviorsSeen": [
+    {
+      "id": 1,
+      "displayName": "Mouse Key Press"
+    },
+    {
+      "id": 4,
+      "displayName": "None"
+    },
+    {
+      "id": 7,
+      "displayName": "Key Press"
+    },
+    {
+      "id": 11,
+      "displayName": "Momentary Layer"
+    },
+    {
+      "id": 18,
+      "displayName": "Transparent"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0 Base",
+      "order": 0,
+      "bindings": [
+        {
+          "keyPosition": 0,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 1,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458772
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 2,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458778
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 3,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458760
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 4,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458773
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 5,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458775
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 6,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458780
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 7,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458776
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 8,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458764
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 9,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458770
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 10,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458771
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 11,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 12,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 13,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458756
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 14,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458774
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 15,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458759
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 16,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458761
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 17,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458762
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 18,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458763
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 19,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458765
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 20,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458766
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 21,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458767
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 22,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458803
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 23,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 24,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 25,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458781
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 26,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458779
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 27,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458758
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 28,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458777
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 29,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458757
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 30,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458769
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 31,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458768
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 32,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458806
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 33,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458807
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 34,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458808
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 35,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 36,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 37,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458793
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 38,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458979
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 39,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458978
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 40,
+          "behavior": "Momentary Layer",
+          "params": [
+            {
+              "layer": {
+                "byName": "0 Base"
+              }
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 41,
+          "behavior": "Momentary Layer",
+          "params": [
+            {
+              "layer": {
+                "byName": "1 Numbers"
+              }
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 42,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458976
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 43,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458983
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 44,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458795
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 45,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 46,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458794
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 47,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 48,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 49,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 50,
+          "behavior": "Mouse Key Press",
+          "params": [
+            {
+              "constant": 1
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 51,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458796
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 52,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458977
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 53,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 54,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 55,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 56,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 57,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458981
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 58,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458798
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 59,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458782
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 60,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458783
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 61,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458784
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 62,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458785
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 63,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458786
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 64,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458787
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 65,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458788
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 66,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458789
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 67,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458790
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 68,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458791
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 69,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458797
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 70,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 71,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458772
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 72,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458778
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 73,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458760
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 74,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458773
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 75,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458775
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 76,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458780
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 77,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458776
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 78,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458764
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 79,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458770
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 80,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458771
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 81,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 Numbers",
+      "order": 1,
+      "bindings": [
+        {
+          "keyPosition": 0,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 1,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458782
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 2,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458783
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 3,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458784
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 4,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458785
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 5,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458786
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 6,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458787
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 7,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458788
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 8,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458789
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 9,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458790
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 10,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458791
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 11,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 12,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 13,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458879
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 14,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458881
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 15,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458880
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 16,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 786637
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 17,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 18,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 19,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458832
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 20,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458833
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 21,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458834
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 22,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458831
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 23,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 24,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 25,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 26,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 786614
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 27,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 786613
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 28,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 29,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 30,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 31,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458826
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 32,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 134676561
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 33,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 134676562
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 34,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 134676557
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 35,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 36,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 37,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 38,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 39,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 40,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 41,
+          "behavior": "Momentary Layer",
+          "params": [
+            {
+              "layer": {
+                "byName": "3 Function keys"
+              }
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 42,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 43,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 44,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 45,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 46,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 47,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 48,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 49,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 50,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 51,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458792
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 52,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 53,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 54,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 55,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 56,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 57,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 58,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 59,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 60,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 61,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 62,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 63,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 64,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 65,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 66,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 67,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 68,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 69,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 70,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 71,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458782
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 72,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458783
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 73,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458784
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 74,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458785
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 75,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458786
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 76,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458787
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 77,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458788
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 78,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458789
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 79,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458790
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 80,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458791
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 81,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 Symbols",
+      "order": 2,
+      "bindings": [
+        {
+          "keyPosition": 0,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 1,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013214
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 2,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013215
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 3,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013216
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 4,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013217
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 5,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013218
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 6,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013219
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 7,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013220
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 8,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013221
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 9,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013222
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 10,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013223
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 11,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 12,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 13,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458801
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 14,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458805
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 15,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458855
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 16,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458797
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 17,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 18,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 19,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458804
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 20,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 21,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458934
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 22,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458935
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 23,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 24,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 25,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013233
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 26,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013237
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 27,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013230
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 28,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013229
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 29,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 30,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 31,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458804
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 32,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 33,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013366
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 34,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013367
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 35,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 36,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 37,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 38,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 39,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 40,
+          "behavior": "Momentary Layer",
+          "params": [
+            {
+              "layer": {
+                "byName": "3 Function keys"
+              }
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 41,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 42,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 43,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 44,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 45,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 46,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458828
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 47,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 48,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 49,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 50,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 51,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 52,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 53,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 54,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 55,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 56,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 57,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 58,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 59,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 60,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 61,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 62,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 63,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 64,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 65,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 66,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 67,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 68,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 69,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 70,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 71,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013214
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 72,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013215
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 73,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013216
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 74,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013217
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 75,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013218
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 76,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013219
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 77,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013220
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 78,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013221
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 79,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013222
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 80,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 34013223
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 81,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 Function keys",
+      "order": 3,
+      "bindings": [
+        {
+          "keyPosition": 0,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 1,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458810
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 2,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458811
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 3,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458812
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 4,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458813
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 5,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458814
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 6,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458815
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 7,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458816
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 8,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458817
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 9,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458818
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 10,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458819
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 11,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 12,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 13,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458820
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 14,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458821
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 15,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 16,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 17,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 18,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 19,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 20,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 21,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 22,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 23,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 24,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 25,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 26,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 27,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 28,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 29,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 30,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 31,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 32,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 33,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 34,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 35,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 36,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 37,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 38,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 39,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 40,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 41,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 42,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 43,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 44,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 45,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 46,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 47,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 48,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 49,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 50,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 51,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 52,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 53,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 54,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 55,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 56,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 57,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 58,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 59,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 60,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 61,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 62,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 63,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 64,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 65,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 66,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 67,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 68,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 69,
+          "behavior": "Transparent",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 70,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 71,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458810
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 72,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458811
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 73,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458812
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 74,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458813
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 75,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458814
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 76,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458815
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 77,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458816
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 78,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458817
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 79,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458818
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 80,
+          "behavior": "Key Press",
+          "params": [
+            {
+              "hidUsage": 458819
+            },
+            {
+              "nil": true
+            }
+          ]
+        },
+        {
+          "keyPosition": 81,
+          "behavior": "None",
+          "params": [
+            {
+              "nil": true
+            },
+            {
+              "nil": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pointing": {
+    "devices": [
+      {
+        "match": {
+          "name": "trackball_peripheral_split@0",
+          "driver": "split"
+        },
+        "config": {
+          "cpi": 0,
+          "swapXy": false,
+          "invertX": false,
+          "invertY": false,
+          "forceAwake": true,
+          "forceAwake4msMode": true,
+          "runDownshiftTimeMs": 128,
+          "rest1DownshiftTimeMs": 5000,
+          "rest2DownshiftTimeMs": 17000,
+          "rest1SampleTimeMs": 32,
+          "rest2SampleTimeMs": 64,
+          "rest3SampleTimeMs": 128,
+          "reportIntervalMin": 5
+        }
+      },
+      {
+        "match": {
+          "name": "trackball_central@0",
+          "driver": "pmw3610"
+        },
+        "config": {
+          "cpi": 800,
+          "swapXy": false,
+          "invertX": false,
+          "invertY": false,
+          "forceAwake": true,
+          "forceAwake4msMode": true,
+          "runDownshiftTimeMs": 128,
+          "rest1DownshiftTimeMs": 5000,
+          "rest2DownshiftTimeMs": 17000,
+          "rest1SampleTimeMs": 32,
+          "rest2SampleTimeMs": 64,
+          "rest3SampleTimeMs": 128,
+          "reportIntervalMin": 5
+        }
+      }
+    ],
+    "inputProcessors": [
+      {
+        "match": {
+          "deviceName": "trackball_peripheral_split@0"
+        },
+        "config": {
+          "autoMouseLayerEnabled": false,
+          "autoMouseLayer": {
+            "byName": "0 Base"
+          },
+          "autoMouseLayerTimeoutMs": 0,
+          "cursorSpeed": 100,
+          "scrollSpeed": 70,
+          "mode": "SCROLL",
+          "swapXy": false,
+          "invertX": false,
+          "invertY": false,
+          "layerOverrides": []
+        }
+      },
+      {
+        "match": {
+          "deviceName": "trackball_central@0"
+        },
+        "config": {
+          "autoMouseLayerEnabled": false,
+          "autoMouseLayer": {
+            "byName": "0 Base"
+          },
+          "autoMouseLayerTimeoutMs": 0,
+          "cursorSpeed": 300,
+          "scrollSpeed": 10,
+          "mode": "CURSOR",
+          "swapXy": false,
+          "invertX": false,
+          "invertY": false,
+          "layerOverrides": []
+        }
+      }
+    ]
+  },
+  "lighting": {
+    "rgbState": {
+      "on": false,
+      "hue": 40,
+      "saturation": 100,
+      "brightness": 25,
+      "effect": "SOLID",
+      "speed": 3
+    },
+    "rgbPower": {
+      "autoOffIdle": false,
+      "idleTimeoutMs": 30000,
+      "autoOffUsb": false,
+      "onStart": false,
+      "extPower": true
+    }
+  },
+  "power": {
+    "sleep": {
+      "deepSleepEnabled": true,
+      "sleepTimeoutMs": 900000
+    }
+  },
+  "rgb": null,
+  "warnings": []
+}

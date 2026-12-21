@@ -2,6 +2,7 @@
 LICENSE
 README.md
 TODO.md
+keyboards
 tools
 
 {{ if ne .chezmoi.os "darwin" -}}
