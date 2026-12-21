@@ -47,7 +47,7 @@
       "bindings": [
         {
           "keyPosition": 0,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -179,7 +179,7 @@
         },
         {
           "keyPosition": 11,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -191,7 +191,7 @@
         },
         {
           "keyPosition": 12,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -323,7 +323,7 @@
         },
         {
           "keyPosition": 23,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -335,7 +335,7 @@
         },
         {
           "keyPosition": 24,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -467,7 +467,7 @@
         },
         {
           "keyPosition": 35,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -479,7 +479,7 @@
         },
         {
           "keyPosition": 36,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -531,7 +531,7 @@
           "params": [
             {
               "layer": {
-                "byName": "0 Base"
+                "byName": "1 Numbers"
               }
             },
             {
@@ -545,7 +545,7 @@
           "params": [
             {
               "layer": {
-                "byName": "1 Numbers"
+                "byName": "2 Symbols"
               }
             },
             {
@@ -591,7 +591,7 @@
         },
         {
           "keyPosition": 45,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -615,7 +615,7 @@
         },
         {
           "keyPosition": 47,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -627,7 +627,7 @@
         },
         {
           "keyPosition": 48,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -639,7 +639,7 @@
         },
         {
           "keyPosition": 49,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -687,7 +687,7 @@
         },
         {
           "keyPosition": 53,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -699,7 +699,7 @@
         },
         {
           "keyPosition": 54,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -711,7 +711,7 @@
         },
         {
           "keyPosition": 55,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -723,7 +723,7 @@
         },
         {
           "keyPosition": 56,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
@@ -1200,7 +1200,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 458879
+              "hidUsage": 786658
             },
             {
               "nil": true
@@ -1212,7 +1212,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 458881
+              "hidUsage": 786666
             },
             {
               "nil": true
@@ -1224,7 +1224,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 458880
+              "hidUsage": 786665
             },
             {
               "nil": true
@@ -1416,7 +1416,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 458826
+              "hidUsage": 134676560
             },
             {
               "nil": true
@@ -1452,7 +1452,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 134676557
+              "hidUsage": 134676559
             },
             {
               "nil": true
@@ -2216,7 +2216,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 458855
+              "hidUsage": 458798
             },
             {
               "nil": true
@@ -2288,7 +2288,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 458934
+              "hidUsage": 458799
             },
             {
               "nil": true
@@ -2300,7 +2300,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 458935
+              "hidUsage": 458800
             },
             {
               "nil": true
@@ -2408,7 +2408,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 458804
+              "hidUsage": 34013236
             },
             {
               "nil": true
@@ -2432,7 +2432,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 34013366
+              "hidUsage": 34013231
             },
             {
               "nil": true
@@ -2444,7 +2444,7 @@
           "behavior": "Key Press",
           "params": [
             {
-              "hidUsage": 34013367
+              "hidUsage": 34013232
             },
             {
               "nil": true
@@ -3325,7 +3325,7 @@
         },
         {
           "keyPosition": 25,
-          "behavior": "Transparent",
+          "behavior": "None",
           "params": [
             {
               "nil": true
