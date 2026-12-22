@@ -28,10 +28,13 @@
 #       -> fill gate: every stg/ secret in Secrets Manager has a value
 #   L2  database                                (not in the repo yet: skipped)
 #   L3  platform
-#   L4  lambdas, internal-apps
-#   L5  temporal, auth, onboarding-web, webapp, scenario-solver, async-op, dive,
-#       gen-sb, laney, discussions, laney-tasks-web, meridian-recommendations,
-#       rfp-pricing-engine, motherduck, data-pipeline
+#   L4  temporal, data-pipeline
+#       (they own buckets that lambdas reads: temporal-large-payload and
+#       pipeline-import. CI deploys lambdas first only because sb and prod
+#       already have the buckets.)
+#   L5  lambdas, internal-apps, auth, onboarding-web, webapp, scenario-solver,
+#       async-op, dive, gen-sb, laney, discussions, laney-tasks-web,
+#       meridian-recommendations, rfp-pricing-engine, motherduck
 #   L6  data-intake, api, integrations-api
 #   L7  async-ops-worker, laney-tasks
 # Not deployed: gurobi-compute-cluster (prod only), remote-envs (sb only).
@@ -66,9 +69,10 @@ foundation;0;;
 vendors/launch-darkly;1;;
 database;2;;
 platform;3;;
-lambdas;4;codegen;laney-file-io-lambda
-internal-apps;4;codegen;goodship-admin
-temporal;5;;temporal-codec-server db-ops-worker insight-pipeline-worker laney-reflector-worker laney-knowledge-worker laney-evals-worker orchestration-worker
+temporal;4;;temporal-codec-server db-ops-worker insight-pipeline-worker laney-reflector-worker laney-knowledge-worker laney-evals-worker orchestration-worker
+data-pipeline;4;codegen;data-pipeline-worker
+lambdas;5;codegen;laney-file-io-lambda
+internal-apps;5;codegen;goodship-admin
 auth;5;;auth
 onboarding-web;5;;onboarding-web
 webapp;5;codegen;nextjs
@@ -82,7 +86,6 @@ laney-tasks-web;5;;laney-tasks-web
 meridian-recommendations;5;;meridian-recommendations
 rfp-pricing-engine;5;;rfp-pricing-engine rfp-pricing-engine-worker
 motherduck;5;codegen;motherduck-worker
-data-pipeline;5;codegen;data-pipeline-worker
 data-intake;6;;
 api;6;;api
 integrations-api;6;;integrations-api
