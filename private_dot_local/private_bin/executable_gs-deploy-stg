@@ -213,6 +213,13 @@ require_tools() { # tool...
 }
 require_tools aws git jq yarn
 
+# `sst deploy` rewrites each stack's sst-env.d.ts with the stack's resources, and
+# the committed copies are out of date. The file holds types only, so restore it.
+git diff --name-only -- 'iac/*/sst-env.d.ts' 'iac/*/*/sst-env.d.ts' | while read -r generated; do
+  echo "Restoring ${generated} (sst deploy rewrites it)"
+  git checkout -- "$generated"
+done
+
 # .buildkit-next-cache is the nextjs build cache directory that the nextjs image build makes.
 DIRTY="$(git status --porcelain -- . ':(exclude).buildkit-next-cache')"
 [ -z "$DIRTY" ] || die "the git tree is not clean. Commit the changes first:
