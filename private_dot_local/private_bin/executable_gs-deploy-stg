@@ -32,10 +32,9 @@
 #       (they own buckets that lambdas reads: temporal-large-payload and
 #       pipeline-import. CI deploys lambdas first only because sb and prod
 #       already have the buckets.)
-#       data-pipeline and temporal read each other's buckets and tables, so
-#       on a new stage the first run of each fails. A failed temporal run
-#       still creates its own tables and buckets. Then data-pipeline passes,
-#       and temporal passes on its second run.
+#       temporal reads the data-pipeline buckets, so data-pipeline goes
+#       first. foundation owns the Temporal tables and the large-payload
+#       bucket on stg, so data-pipeline reads nothing from temporal (DIP-5022).
 #   L5  lambdas, internal-apps, auth, onboarding-web, webapp, scenario-solver,
 #       async-op, dive, gen-sb, laney, discussions, laney-tasks-web,
 #       meridian-recommendations, rfp-pricing-engine, motherduck
