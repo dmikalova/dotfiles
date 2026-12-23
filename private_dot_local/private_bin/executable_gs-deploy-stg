@@ -235,6 +235,17 @@ grep -q "stg: 'stg.goodship.io'" libs/infra/shared/src/params.ts ||
 aws sts get-caller-identity >/dev/null 2>&1 || aws sso login --profile "$AWS_PROFILE"
 scripts/check-aws-account.sh stg
 
+# The build scripts push through docker-credential-ecr-login (Go SDK). The CLI check above
+# can pass on cached role credentials after the SSO token stops refreshing, and then the
+# helper fails the push ("no basic auth credentials"). Test the helper itself.
+ecr_helper_ok() {
+  docker-credential-ecr-login get <<<"$STG_REGISTRY" 2>/dev/null | jq -e '.Username == "AWS"' >/dev/null
+}
+command -v docker-credential-ecr-login >/dev/null 2>&1 ||
+  die "docker-credential-ecr-login is not on PATH (brew install docker-credential-helper-ecr)"
+ecr_helper_ok || { aws sso login --profile "$AWS_PROFILE" && ecr_helper_ok; } ||
+  die "docker-credential-ecr-login cannot get a token for ${STG_REGISTRY} (see ~/.ecr/log/ecr-login.log)"
+
 # .yarnrc.yml reads GITHUB_PACKAGE_TOKEN or GITHUB_TOKEN, so every yarn command
 # needs one of them. build-base-image.sh also reads GITHUB_TOKEN.
 GITHUB_TOKEN="${GITHUB_TOKEN:-${GITHUB_PACKAGE_TOKEN:-$(gh auth token 2>/dev/null || true)}}"
