@@ -220,11 +220,22 @@ require_tools() { # tool...
 }
 require_tools aws git jq yarn
 
+# Run a git command that writes the index. The editor's git integration can hold
+# index.lock for a moment, so retry for about 10 seconds before the script fails.
+git_retry() {
+  local attempt
+  for attempt in 1 2 3 4 5 6 7 8 9 10; do
+    git "$@" 2>/dev/null && return 0
+    sleep 1
+  done
+  git "$@"
+}
+
 # `sst deploy` rewrites each stack's sst-env.d.ts with the stack's resources, and
 # the committed copies are out of date. The file holds types only, so restore it.
 git diff --name-only -- 'iac/*/sst-env.d.ts' 'iac/*/*/sst-env.d.ts' | while read -r generated; do
   echo "Restoring ${generated} (sst deploy rewrites it)"
-  git checkout -- "$generated"
+  git_retry checkout -- "$generated"
 done
 
 # .buildkit-next-cache is the nextjs build cache directory that the nextjs image build makes.
@@ -282,7 +293,7 @@ FILL_GATE_DONE=false
 
 restore_env_production() {
   # pre-build-setup.sh (sourced by build-and-push.sh) appends to this tracked file.
-  git diff --quiet -- nextjs/.env.production || git checkout -- nextjs/.env.production
+  git diff --quiet -- nextjs/.env.production || git_retry checkout -- nextjs/.env.production
 }
 
 on_exit() {
