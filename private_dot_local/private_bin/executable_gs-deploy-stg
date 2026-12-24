@@ -65,10 +65,13 @@ STG_WORKERS_REPOSITORY=stg-temporal-workers-repo
 BK_SCRIPTS=.buildkite/scripts
 
 # The DAG, one row per stack: stack;level;codegen;images.
-# The rows run in order. webapp comes first in level 5: it owns the
-# resource-permissions-cache table, and the web stacks of level 5 (auth, laney,
-# dive and others) look it up in their task role. Buildkite runs these in
-# parallel, which works only where the table exists (DIP-5032).
+# The rows run in order. In level 5, each owner comes before the stacks that
+# look up its resources by name. Buildkite runs these in parallel, which works
+# only where the resources exist.
+#   - lambdas: the BenchmarkRFPLane topic (the web task role).
+#   - scenario-solver: its lambda (async-op, async-ops-worker).
+#   - async-op: its queue (the web task role and env) (DIP-5034).
+#   - webapp: the resource-permissions-cache table (the web task role) (DIP-5032).
 # Keep the images in step with iac_stack_rows and emit_build in
 # .buildkite/scripts/generate-continuation.sh.
 STACKS="
@@ -79,12 +82,12 @@ platform;3;;
 data-pipeline;4;codegen;data-pipeline-worker
 temporal;4;;temporal-codec-server db-ops-worker insight-pipeline-worker laney-reflector-worker laney-knowledge-worker laney-evals-worker orchestration-worker
 lambdas;5;codegen;laney-file-io-lambda
+scenario-solver;5;;scenario-solver
+async-op;5;codegen;
 webapp;5;codegen;nextjs
 internal-apps;5;codegen;goodship-admin
 auth;5;;auth
 onboarding-web;5;;onboarding-web
-scenario-solver;5;;scenario-solver
-async-op;5;codegen;
 dive;5;;dive-web
 gen-sb;5;;gen-sb gen-sb-worker
 laney;5;;laney-web laney-api
