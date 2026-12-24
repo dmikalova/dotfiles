@@ -65,6 +65,10 @@ STG_WORKERS_REPOSITORY=stg-temporal-workers-repo
 BK_SCRIPTS=.buildkite/scripts
 
 # The DAG, one row per stack: stack;level;codegen;images.
+# The rows run in order. webapp comes first in level 5: it owns the
+# resource-permissions-cache table, and the web stacks of level 5 (auth, laney,
+# dive and others) look it up in their task role. Buildkite runs these in
+# parallel, which works only where the table exists (DIP-5032).
 # Keep the images in step with iac_stack_rows and emit_build in
 # .buildkite/scripts/generate-continuation.sh.
 STACKS="
@@ -75,10 +79,10 @@ platform;3;;
 data-pipeline;4;codegen;data-pipeline-worker
 temporal;4;;temporal-codec-server db-ops-worker insight-pipeline-worker laney-reflector-worker laney-knowledge-worker laney-evals-worker orchestration-worker
 lambdas;5;codegen;laney-file-io-lambda
+webapp;5;codegen;nextjs
 internal-apps;5;codegen;goodship-admin
 auth;5;;auth
 onboarding-web;5;;onboarding-web
-webapp;5;codegen;nextjs
 scenario-solver;5;;scenario-solver
 async-op;5;codegen;
 dive;5;;dive-web
