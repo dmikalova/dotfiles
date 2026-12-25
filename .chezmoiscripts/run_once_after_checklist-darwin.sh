@@ -21,6 +21,20 @@ Spaces (Mission Control):
   - Ensure exactly 2 Spaces exist: work = space 1,
     personal = space 2 (matches dot_hammerspoon/apps.lua)
 
+Trackball (LinearMouse is the only pointer manager):
+  - Uninstall KensingtonWorks if it is on this machine. Its
+    driver extension changes the pointer speed before
+    LinearMouse gets the events, so the two stack.
+  - Open LinearMouse and grant it Accessibility access.
+  - Turn on "Start at login" in LinearMouse.
+  The pointer speed and acceleration come from
+  ~/.config/linearmouse/linearmouse.json.
+
+Displays:
+  - Connect the 6K Dell over USB-C/Thunderbolt, not HDMI.
+    The M1 Pro HDMI port is HDMI 2.0, so 6K runs at 30 Hz
+    and the cursor stutters.
+
 Google Cloud login (infrastructure repo):
   - gcloud auth login
   - gcloud auth application-default login
