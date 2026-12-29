@@ -33,6 +33,20 @@ Apply ASD-STE100 Simplified Technical English (STE) rules to written deliverable
 - In all other repos, open a pull request. Do not push to the default branch.
 - Do not add a `Co-authored-by` trailer or any other agent attribution to commits or pull requests.
 
+## Secrets
+
+Everything that a command prints goes into the transcript. Do not print a secret, and do not read one in the clear.
+
+- Use the `secrets` command. It puts a secret in the environment of a command, and its output shows `[REDACTED]` in place of the secret.
+  - Database of an app: `secrets pg tasks -- psql -c 'select 1'`. It sets the `PG*` variables, so do not give a URL to `psql` or `pg_dump`.
+  - Other secrets: `secrets run TOKEN=gcp:tasks-owner/TASKS_OWNER_TOKEN -- CMD`. The sources are `gcp:`, `sops:` and `keychain:`.
+  - Names of the keys: `secrets keys gcp:tasks-config`.
+- Do not run `gcloud secrets versions access`, `sops decrypt` or `security find-generic-password` directly. Do not put them in a script that you run.
+- Do not put a secret in the arguments of a command. A script reads it from the environment. An error or a debug print can show the arguments.
+- Do not write a secret to a file. If a tool needs a file, ask the user first.
+- If a secret shows in the output, tell the user at once and give the steps to replace it.
+- If the `secrets` command is not on the machine, ask the user before you read a secret.
+
 ## Subagents
 
 - Use the `rote` agent (Sonnet) for simple routine tasks with a clear spec. Use the default agent (Opus) for design, debugging and new features.

@@ -15,4 +15,14 @@
 {{-   if $rules -}}{{- $_ := set $perms $key $rules -}}{{- else -}}{{- $_ := unset $perms $key -}}{{- end -}}
 {{- end -}}
 {{- if $perms -}}{{- $_ := set $s "permissions" $perms -}}{{- else -}}{{- $_ := unset $s "permissions" -}}{{- end -}}
+{{- /* Refuse a Bash command that reads a secret in the clear. Other hooks stay. */ -}}
+{{- $hooks := get $s "hooks" | default dict -}}
+{{- $pre := list -}}
+{{- range (get $hooks "PreToolUse" | default list) -}}
+{{-   if not (contains "secrets hook" (toJson .)) -}}{{- $pre = append $pre . -}}{{- end -}}
+{{- end -}}
+{{- $guard := dict "type" "command" "command" "$HOME/.local/bin/secrets hook" -}}
+{{- $pre = append $pre (dict "matcher" "Bash" "hooks" (list $guard)) -}}
+{{- $_ := set $hooks "PreToolUse" $pre -}}
+{{- $_ := set $s "hooks" $hooks -}}
 {{ toPrettyJson "  " $s }}

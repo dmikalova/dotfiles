@@ -1,6 +1,7 @@
 // Command secrets is a small TUI for managing the JSON blob of secrets
 // stored in the macOS Keychain under the "dotfiles-secrets" generic
 // password entry (see exports.zsh.tmpl, which reads it at shell startup).
+// Its subcommands give a secret to another command and never print it.
 package main
 
 import (
@@ -13,6 +14,14 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 {
+		code, err := command(os.Args[1:])
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "secrets:", err)
+		}
+		os.Exit(code)
+	}
+
 	secrets, err := loadSecrets()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
