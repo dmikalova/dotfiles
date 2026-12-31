@@ -44,3 +44,18 @@
 
 - **Assign the user:** When you create a pull request on behalf of the user,
   assign it to `dmikalova` (for example, `gh pr create --assignee dmikalova`).
+
+# Task Tracker Rules
+
+- **Use the tracker:** The open work of every project is in the tracker at
+  `tasks.mklv.tech` (the `dmikalova/tasks` repository). Put new tasks, plans
+  and follow-ups there, not in Notion and not in a TODO file.
+- **Use the CLI:** Run `tasks help` for the commands. If the command is not
+  on the machine, run `go install github.com/dmikalova/tasks/cmd/tasks@latest`.
+- **Give it the agent token:** If `TASKS_TOKEN` is not set, run
+  `secrets run TASKS_TOKEN=gcp:tasks-config/TASKS_AGENT_TOKEN -- tasks next`.
+- **Claim before work:** Run `tasks status T-12 active --if ready` first.
+  Write what you find with `tasks note`. Set the item to `done` after the
+  work is merged, deployed and checked.
+- **Ask about an idea:** An item with the status `idea` is a reminder. Ask
+  the user what it means before you work on it.
