@@ -1,0 +1,63 @@
+#!/bin/zsh
+# Let the Paseo agents on den write the KeyForge buckets for a limited time.
+# Usage: paseo-write <30m|2h|off|status>
+#
+# The access is defined in infrastructure den/secrets/main.tf (ADR 0008).
+
+emulate -L zsh
+setopt err_exit no_unset pipe_fail
+
+project=mklv-infrastructure
+writer="paseo-writer@${project}.iam.gserviceaccount.com"
+reader="serviceAccount:paseo-reader@${project}.iam.gserviceaccount.com"
+role=roles/iam.serviceAccountTokenCreator
+max_minutes=1440
+
+usage() {
+	echo "Usage: paseo-write <30m|2h|off|status>" >&2
+	exit 2
+}
+
+# Prints the end time of each binding, or nothing.
+bindings() {
+	gcloud iam service-accounts get-iam-policy "$writer" --project="$project" \
+		--flatten=bindings --filter="bindings.role=$role" \
+		--format='value(bindings.condition.title)'
+}
+
+close() {
+	[[ -n "$(bindings)" ]] || return 0
+	gcloud iam service-accounts remove-iam-policy-binding "$writer" \
+		--project="$project" --member="$reader" --role="$role" --all \
+		--quiet >/dev/null
+}
+
+case "${1:-}" in
+status)
+	found="$(bindings)"
+	echo "${found:-closed}"
+	exit 0
+	;;
+off)
+	close
+	echo "closed. A token that an agent already has works for up to 1 hour."
+	exit 0
+	;;
+<->m) minutes="${1%m}" ;;
+<->h) minutes=$((${1%h} * 60)) ;;
+*) usage ;;
+esac
+
+if ((minutes < 1 || minutes > max_minutes)); then
+	echo "The time must be from 1m to 24h" >&2
+	exit 2
+fi
+
+zmodload zsh/datetime
+end="$(TZ=UTC strftime %Y-%m-%dT%H:%M:%SZ $((EPOCHSECONDS + minutes * 60)))"
+close
+gcloud iam service-accounts add-iam-policy-binding "$writer" \
+	--project="$project" --member="$reader" --role="$role" \
+	--condition="title=open until ${end},expression=request.time < timestamp('${end}')" \
+	--quiet >/dev/null
+echo "open until ${end}. A token from the last minute works for up to 1 hour more."
