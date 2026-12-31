@@ -21,8 +21,8 @@ usage() {
 # Prints the end time of each binding, or nothing.
 bindings() {
 	gcloud iam service-accounts get-iam-policy "$writer" --project="$project" \
-		--flatten=bindings --filter="bindings.role=$role" \
-		--format='value(bindings.condition.title)'
+		--flatten=bindings --format='value(bindings.role,bindings.condition.title)' |
+		awk -F '\t' -v role="$role" '$1 == role { print $2 }'
 }
 
 close() {
