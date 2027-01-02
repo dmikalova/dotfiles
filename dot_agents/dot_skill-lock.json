@@ -141,26 +141,6 @@
       "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
       "updatedAt": "2027-01-02T02:36:57.014Z"
     },
-    "grill-me": {
-      "installedAt": "2026-09-24T21:35:34.508Z",
-      "pluginName": "mattpocock-skills",
-      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-09-24T21:35:34.508Z"
-    },
-    "grilling": {
-      "installedAt": "2026-09-24T21:35:34.508Z",
-      "pluginName": "mattpocock-skills",
-      "skillFolderHash": "f0732035b8b1b60ae39454e4191caef32fa91903",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-09-24T21:35:34.508Z"
-    },
     "idea-refine": {
       "commit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
       "installedAt": "2027-01-02T02:36:57.014Z",

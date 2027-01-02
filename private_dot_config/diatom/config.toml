@@ -21,7 +21,7 @@ editor = "code"
 autoUpdate = true
 
 # Diatom does not know these keys, and does nothing with them.
-skills = ["grill-me", "grilling"]
+skills = ["interview-me"]
 
 [fixes]
   go = "mage ci:fix"
