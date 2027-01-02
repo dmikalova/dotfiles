@@ -63,7 +63,8 @@
   the user what it means before you work on it.
 - **The user starts each thread:** The docket (`tasks next`) gives the order
   of the work in tiers. It does not start work. Do not take a task from it on
-  your own: suggest it and wait.
+  your own: suggest it and wait. When the user tells you to pick up a task,
+  claim it, and set it to `done` when it is live and proved.
 - **Write a body in the form:** Use `## Goal`, `## Done when` and `## Notes`.
   Words: a docket is an ordered list of work in tiers (A, B, ..., Reserve); an
   initiative is one outcome that spans projects; an idea is a task that is not
