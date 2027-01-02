@@ -32,7 +32,7 @@ command and never print it. Run `secrets help` for the sources and examples.
 
 ```sh
 secrets pg tasks -- psql -c 'select count(*) from tasks.items'
-secrets run TASKS_TOKEN=gcp:tasks-owner/TASKS_OWNER_TOKEN -- tasks next
+secrets run TASKS_TOKEN=keychain:MKLV_TASKS_AGENT -- tasks next
 ```
 
 `secrets hook` is a Claude Code hook. It refuses a Bash command that reads a

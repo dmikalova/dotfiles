@@ -52,8 +52,10 @@
   and follow-ups there, not in Notion and not in a TODO file.
 - **Use the CLI:** Run `tasks help` for the commands. If the command is not
   on the machine, run `go install github.com/dmikalova/tasks/cmd/tasks@latest`.
-- **Give it the agent token:** If `TASKS_TOKEN` is not set, run
-  `secrets run TASKS_TOKEN=gcp:tasks-config/TASKS_AGENT_TOKEN -- tasks next`.
+- **Give it the personal token:** If `TASKS_TOKEN` is not set, run
+  `secrets run TASKS_TOKEN=keychain:MKLV_TASKS_AGENT -- tasks next`. It is a
+  personal token with the scope `tasks:agents`. Make one on
+  `login.mklv.tech/account`.
 - **Claim before work:** Run `tasks status T-12 active --if ready` first.
   Write what you find with `tasks note`. Set the item to `done` after the
   work is merged, deployed and checked.

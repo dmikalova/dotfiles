@@ -39,8 +39,8 @@ Everything that a command prints goes into the transcript. Do not print a secret
 
 - Use the `secrets` command. It puts a secret in the environment of a command, and its output shows `[REDACTED]` in place of the secret.
   - Database of an app: `secrets pg tasks -- psql -c 'select 1'`. It sets the `PG*` variables, so do not give a URL to `psql` or `pg_dump`.
-  - Other secrets: `secrets run TOKEN=gcp:tasks-owner/TASKS_OWNER_TOKEN -- CMD`. The sources are `gcp:`, `sops:` and `keychain:`.
-  - Names of the keys: `secrets keys gcp:tasks-config`.
+  - Other secrets: `secrets run TOKEN=keychain:MKLV_TASKS_AGENT -- CMD`. The sources are `gcp:`, `sops:` and `keychain:`.
+  - Names of the keys: `secrets keys gcp:supabase-mklv`.
 - Do not run `gcloud secrets versions access`, `sops decrypt` or `security find-generic-password` directly. Do not put them in a script that you run.
 - Do not put a secret in the arguments of a command. A script reads it from the environment. An error or a debug print can show the arguments.
 - Do not write a secret to a file. If a tool needs a file, ask the user first.

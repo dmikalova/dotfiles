@@ -31,7 +31,7 @@ secret in the arguments of CMD: read it from the environment.
 
 Examples:
   secrets pg tasks -- psql -c 'select count(*) from tasks.items'
-  secrets run TASKS_TOKEN=gcp:tasks-owner/TASKS_OWNER_TOKEN -- tasks next
+  secrets run TASKS_TOKEN=keychain:MKLV_TASKS_AGENT -- tasks next
 `
 
 // load returns all the keys of a source.
