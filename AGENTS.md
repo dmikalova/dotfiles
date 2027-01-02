@@ -65,4 +65,6 @@
   of the work in tiers. It does not start work. Do not take a task from it on
   your own: suggest it and wait.
 - **Write a body in the form:** Use `## Goal`, `## Done when` and `## Notes`.
-  The `tracker` skill has the words: task, docket, tier, initiative, idea.
+  Words: a docket is an ordered list of work in tiers (A, B, ..., Reserve); an
+  initiative is one outcome that spans projects; an idea is a task that is not
+  triaged.
