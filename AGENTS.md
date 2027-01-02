@@ -57,7 +57,12 @@
   personal token with the scope `tasks:agents`. Make one on
   `login.mklv.tech/account`.
 - **Claim before work:** Run `tasks status T-12 active --if ready` first.
-  Write what you find with `tasks note`. Set the item to `done` after the
+  Write what you find with `tasks note`. Set the task to `done` after the
   work is merged, deployed and checked.
-- **Ask about an idea:** An item with the status `idea` is a reminder. Ask
+- **Ask about an idea:** A task with the status `idea` is a reminder. Ask
   the user what it means before you work on it.
+- **The user starts each thread:** The docket (`tasks next`) gives the order
+  of the work in tiers. It does not start work. Do not take a task from it on
+  your own: suggest it and wait.
+- **Write a body in the form:** Use `## Goal`, `## Done when` and `## Notes`.
+  The `tracker` skill has the words: task, docket, tier, initiative, idea.
